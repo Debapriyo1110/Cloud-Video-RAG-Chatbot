@@ -1,0 +1,8 @@
+backend/uploads/
+backend/audio/
+backend/transcripts/
+backend/chunks/
+backend/embeddings/
+backend/__pycache__/
+*.pyc
+frontend/node_modules/
