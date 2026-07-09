@@ -1,36 +1,12 @@
-from transformers import (
-    AutoTokenizer,
-    AutoModelForCausalLM,
-    pipeline
-)
+import google.generativeai as genai
 
-MODEL_NAME = "microsoft/phi-2"
+from config import GEMINI_API_KEY
 
-tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
+genai.configure(api_key=GEMINI_API_KEY)
 
-model = AutoModelForCausalLM.from_pretrained(
-    MODEL_NAME
-)
-
-generator = pipeline(
-    "text-generation",
-    model=model,
-    tokenizer=tokenizer
-)
+model = genai.GenerativeModel("gemini-2.5-flash")
 
 
 def generate_answer(prompt):
-
-    response = generator(
-
-        prompt,
-
-        max_new_tokens=256,
-
-        do_sample=False,
-
-        temperature=0.1
-
-    )
-
-    return response[0]["generated_text"]
+    response = model.generate_content(prompt)
+    return response.text

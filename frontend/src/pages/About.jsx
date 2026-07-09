@@ -33,7 +33,7 @@ function About() {
 
         <li>Qdrant Cloud</li>
 
-        <li>Microsoft Phi-2</li>
+        <li>Google Gemini</li>
 
       </ul>
 
