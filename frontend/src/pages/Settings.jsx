@@ -21,7 +21,7 @@ function Settings() {
       <select>
 
         <option>
-          Microsoft Phi-2
+          Google Gemini
         </option>
 
       </select>
