@@ -1,6 +1,7 @@
 import json
 import os
 from datetime import datetime
+from dynamodb_utils import save_video_metadata
 
 METADATA_FOLDER = "metadata"
 
@@ -23,7 +24,10 @@ def load_metadata():
         encoding="utf-8"
     ) as file:
 
-        return json.load(file)
+        try:
+            return json.load(file)
+        except:
+            return []
 
 
 def save_metadata(data):
@@ -45,12 +49,13 @@ def add_video_metadata(
         filename,
         transcript_file,
         chunk_count,
-        embedding_count
+        embedding_count,
+        s3_url
 ):
 
     metadata = load_metadata()
 
-    metadata.append({
+    video_data = {
 
         "filename": filename,
 
@@ -60,9 +65,16 @@ def add_video_metadata(
 
         "chunks": chunk_count,
 
-        "embeddings": embedding_count
+        "embeddings": embedding_count,
 
-    })
+        "s3_url": s3_url
+    }
+
+    # Save to DynamoDB
+    save_video_metadata(video_data)
+
+    # Save locally as backup
+    metadata.append(video_data)
 
     save_metadata(metadata)
 

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyd
+*.pth
+*.chm
+pythoncom.py
+pywin32*
+backend.zip.zip
+audio/
+chunks/
+embeddings/
+metadata/
+transcripts/
+uploads/

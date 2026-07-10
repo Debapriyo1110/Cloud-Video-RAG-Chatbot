@@ -1,8 +1,37 @@
-backend/uploads/
-backend/audio/
-backend/transcripts/
-backend/chunks/
-backend/embeddings/
-backend/__pycache__/
+# Python
+__pycache__/
 *.pyc
-frontend/node_modules/
+*.pyo
+*.pyd
+*.pth
+*.whl
+
+# Conda
+.env
+venv/
+.venv/
+
+# Windows
+PyWin32.chm
+pythoncom.py
+pywin32*
+distutils-precedence.pth
+
+# Generated files
+backend.zip.zip
+audio/
+chunks/
+embeddings/
+metadata/
+transcripts/
+uploads/
+
+# Model caches
+*.bin
+*.pt
+*.ckpt
+
+# Node
+node_modules/
+backend/.env
+.env

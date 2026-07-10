@@ -1,7 +1,9 @@
+from fileinput import filename
+
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-
+from s3_utils import upload_to_s3
 
 from rag import retrieve_context, build_prompt
 from llm import generate_answer
@@ -89,7 +91,14 @@ async def upload_video(file: UploadFile = File(...)):
             shutil.copyfileobj(file.file, buffer)
 
         print("Video Uploaded")
+        # Upload to AWS S3
+        s3_url = upload_to_s3(
+            filepath,
+            filename
+        )
 
+        print("Uploaded to S3")
+        print(s3_url)
         # Extract Audio
         audio_path = extract_audio(filepath)
 
@@ -138,7 +147,8 @@ async def upload_video(file: UploadFile = File(...)):
             filename=filename,
             transcript_file=transcript_path,
             chunk_count=len(chunks),
-            embedding_count=len(embeddings)
+            embedding_count=len(embeddings),
+            s3_url=s3_url
         )
 
         print("Metadata Saved")
@@ -188,3 +198,5 @@ async def chat(request: ChatRequest):
             status_code=500,
             detail=str(e)
         )
+from mangum import Mangum
+handler = Mangum(app)

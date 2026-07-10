@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+backend/isympy.py
+backend/six.py
+backend/test_gemini.py
+backend/threadpoolctl.py
+backend/typing_extensions.py
