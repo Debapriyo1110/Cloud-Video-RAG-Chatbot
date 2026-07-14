@@ -198,5 +198,5 @@ async def chat(request: ChatRequest):
             status_code=500,
             detail=str(e)
         )
-from mangum import Mangum
-handler = Mangum(app)
+#from mangum import Mangum
+#handler = Mangum(app)

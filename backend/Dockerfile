@@ -1,13 +1,19 @@
-FROM public.ecr.aws/lambda/python:3.10
+FROM python:3.10-slim
 
-COPY requirements.txt ${LAMBDA_TASK_ROOT}/
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN apt-get update && apt-get install -y ffmpeg && rm -rf /var/lib/apt/lists/*
 
 RUN pip install --upgrade pip setuptools wheel
 
-RUN pip install --no-cache-dir --default-timeout=1000 \
+RUN pip install --no-cache-dir \
     --extra-index-url https://download.pytorch.org/whl/cpu \
-    -r ${LAMBDA_TASK_ROOT}/requirements.txt
+    -r requirements.txt
 
-COPY . ${LAMBDA_TASK_ROOT}
+COPY . .
 
-CMD ["app.handler"]
+EXPOSE 8000
+
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
