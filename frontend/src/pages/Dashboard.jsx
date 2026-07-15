@@ -1,11 +1,32 @@
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
 import StatsCard from "../components/StatsCard";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import API_URL from "../config";
 
 function Dashboard() {
+  const [videos, setVideos] = useState([]);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    fetch(`${API_URL}/videos`)
+      .then((res) => res.json())
+      .then((data) => setVideos(data))
+      .catch((err) => console.log(err));
+  }, []);
+
+  const totalVideos = videos.length;
+
+  const totalEmbeddings = videos.reduce(
+    (sum, video) => sum + (video.embeddings || 0),
+    0
+  );
+
+  const recentVideos = videos.slice(-5).reverse();
+
   return (
     <div>
-
       <Sidebar />
 
       <Navbar />
@@ -19,7 +40,6 @@ function Dashboard() {
           minHeight: "100vh",
         }}
       >
-
         <h1>Dashboard</h1>
 
         <br />
@@ -33,7 +53,7 @@ function Dashboard() {
         >
           <StatsCard
             title="Videos"
-            value="0"
+            value={totalVideos}
             color="#2563eb"
           />
 
@@ -45,34 +65,61 @@ function Dashboard() {
 
           <StatsCard
             title="Embeddings"
-            value="0"
+            value={totalEmbeddings}
             color="#dc2626"
           />
 
           <StatsCard
             title="Storage"
-            value="0 MB"
+            value="-"
             color="#ea580c"
           />
         </div>
 
-        <br /><br />
+        <br />
+        <br />
 
         <div
           style={{
             background: "white",
             padding: "25px",
             borderRadius: "15px",
-            boxShadow: "0px 4px 12px rgba(0,0,0,.1)",
+            boxShadow:
+              "0px 4px 12px rgba(0,0,0,.1)",
           }}
         >
-
           <h2>Recent Uploads</h2>
 
           <hr />
 
-          <p>No videos uploaded yet.</p>
+          {recentVideos.length === 0 ? (
+            <p>No videos uploaded yet.</p>
+          ) : (
+            recentVideos.map((video, index) => (
+              <div
+                key={index}
+                style={{
+                  marginBottom: "15px",
+                }}
+              >
+                <h3>{video.filename}</h3>
 
+                <p>
+                  Uploaded:
+                  {" "}
+                  {video.upload_time}
+                </p>
+
+                <p>
+                  Chunks:
+                  {" "}
+                  {video.chunks}
+                </p>
+
+                <hr />
+              </div>
+            ))
+          )}
         </div>
 
         <br />
@@ -82,30 +129,42 @@ function Dashboard() {
             background: "white",
             padding: "25px",
             borderRadius: "15px",
-            boxShadow: "0px 4px 12px rgba(0,0,0,.1)",
+            boxShadow:
+              "0px 4px 12px rgba(0,0,0,.1)",
           }}
         >
-
           <h2>Quick Actions</h2>
 
           <br />
 
-          <button style={btn}>
+          <button
+            style={btn}
+            onClick={() =>
+              navigate("/upload")
+            }
+          >
             Upload Video
           </button>
 
-          <button style={btn}>
+          <button
+            style={btn}
+            onClick={() =>
+              navigate("/chat")
+            }
+          >
             Open Chat
           </button>
 
-          <button style={btn}>
-            Generate Notes
+          <button
+            style={btn}
+            onClick={() =>
+              navigate("/library")
+            }
+          >
+            Open Library
           </button>
-
         </div>
-
       </div>
-
     </div>
   );
 }

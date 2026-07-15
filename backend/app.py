@@ -1,15 +1,12 @@
-from fileinput import filename
-
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from s3_utils import upload_to_s3
-
-from rag import retrieve_context, build_prompt
-from llm import generate_answer
 import os
 import shutil
 
+from s3_utils import upload_to_s3
+from rag import retrieve_context, build_prompt
+from llm import generate_answer
 from audio_extractor import extract_audio
 from whisper_utils import transcribe
 from transcript_utils import save_transcript
@@ -19,7 +16,10 @@ from vector_db import (
     create_collection,
     upload_embeddings
 )
-from metadata import add_video_metadata
+from metadata import (
+    add_video_metadata,
+    get_all_videos
+)
 
 # -----------------------------------------
 # FastAPI Initialization
@@ -65,18 +65,26 @@ create_collection()
 
 @app.get("/")
 def home():
-
     return {
         "message": "Cloud Video-RAG Backend Running"
     }
+
+# -----------------------------------------
+# Get Uploaded Videos
+# -----------------------------------------
+
+@app.get("/videos")
+def get_videos():
+    return get_all_videos()
 
 # -----------------------------------------
 # Upload Endpoint
 # -----------------------------------------
 
 @app.post("/upload")
-async def upload_video(file: UploadFile = File(...)):
-
+async def upload_video(
+    file: UploadFile = File(...)
+):
     try:
 
         filename = file.filename
@@ -88,29 +96,39 @@ async def upload_video(file: UploadFile = File(...)):
 
         # Save uploaded video
         with open(filepath, "wb") as buffer:
-            shutil.copyfileobj(file.file, buffer)
+            shutil.copyfileobj(
+                file.file,
+                buffer
+            )
 
         print("Video Uploaded")
-        # Upload to AWS S3
+
+        # Upload to S3
         s3_url = upload_to_s3(
             filepath,
             filename
         )
 
         print("Uploaded to S3")
-        print(s3_url)
-        # Extract Audio
-        audio_path = extract_audio(filepath)
+
+        # Extract audio
+        audio_path = extract_audio(
+            filepath
+        )
 
         print("Audio Extracted")
 
-        # Whisper Transcription
-        transcript = transcribe(audio_path)
+        # Whisper transcription
+        transcript = transcribe(
+            audio_path
+        )
 
         print("Transcription Completed")
 
-        # Save Transcript
-        video_name = os.path.splitext(filename)[0]
+        # Save transcript
+        video_name = os.path.splitext(
+            filename
+        )[0]
 
         transcript_path = save_transcript(
             video_name,
@@ -119,8 +137,10 @@ async def upload_video(file: UploadFile = File(...)):
 
         print("Transcript Saved")
 
-        # Chunk Transcript
-        chunks = chunk_text(transcript)
+        # Chunk transcript
+        chunks = chunk_text(
+            transcript
+        )
 
         save_chunks(
             video_name,
@@ -129,8 +149,10 @@ async def upload_video(file: UploadFile = File(...)):
 
         print("Chunks Created")
 
-        # Generate Embeddings
-        embeddings = generate_embeddings(chunks)
+        # Generate embeddings
+        embeddings = generate_embeddings(
+            chunks
+        )
 
         print("Embeddings Generated")
 
@@ -142,7 +164,7 @@ async def upload_video(file: UploadFile = File(...)):
 
         print("Uploaded to Qdrant")
 
-        # Save Metadata
+        # Save metadata
         add_video_metadata(
             filename=filename,
             transcript_file=transcript_path,
@@ -155,48 +177,62 @@ async def upload_video(file: UploadFile = File(...)):
 
         return {
             "status": "success",
-            "message": "Video processed successfully",
+            "message":
+                "Video processed successfully",
             "filename": filename,
             "chunks": len(chunks)
         }
 
     except Exception as e:
-
         raise HTTPException(
             status_code=500,
             detail=str(e)
         )
+
+# -----------------------------------------
+# Chat Endpoint
+# -----------------------------------------
+
 class ChatRequest(BaseModel):
     question: str
-   
-@app.post("/chat")
-async def chat(request: ChatRequest):
 
+
+@app.post("/chat")
+async def chat(
+    request: ChatRequest
+):
     try:
 
-        # Retrieve relevant transcript chunks
-        context = retrieve_context(request.question)
+        context = retrieve_context(
+            request.question
+        )
 
-        # Build prompt
         prompt = build_prompt(
             request.question,
             context
         )
 
-        # Generate answer
-        answer = generate_answer(prompt)
+        answer = generate_answer(
+            prompt
+        )
 
         return {
             "status": "success",
-            "question": request.question,
-            "answer": answer
+            "question":
+                request.question,
+            "answer":
+                answer
         }
 
     except Exception as e:
-
         raise HTTPException(
             status_code=500,
             detail=str(e)
         )
-#from mangum import Mangum
-#handler = Mangum(app)
+
+# -----------------------------------------
+# Lambda (keep commented for now)
+# -----------------------------------------
+
+# from mangum import Mangum
+# handler = Mangum(app)

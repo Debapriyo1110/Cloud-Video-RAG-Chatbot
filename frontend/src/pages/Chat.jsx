@@ -1,11 +1,28 @@
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import API_URL from "../config";
 
 function Chat() {
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
+  const [videos, setVideos] = useState([]);
+  const [selectedVideo, setSelectedVideo] = useState("");
+
+  useEffect(() => {
+    fetch(`${API_URL}/videos`)
+      .then((res) => res.json())
+      .then((data) => {
+        setVideos(data);
+
+        if (data.length > 0) {
+          setSelectedVideo(data[0].filename);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }, []);
 
   const askQuestion = async () => {
     if (question.trim() === "") {
@@ -23,11 +40,14 @@ function Chat() {
         },
         body: JSON.stringify({
           question: question,
+          filename: selectedVideo,
         }),
       });
 
       if (!response.ok) {
-        throw new Error("Failed to get response from backend.");
+        throw new Error(
+          "Failed to get response from backend."
+        );
       }
 
       const data = await response.json();
@@ -66,15 +86,28 @@ function Chat() {
         <br />
 
         <select
+          value={selectedVideo}
+          onChange={(e) =>
+            setSelectedVideo(e.target.value)
+          }
           style={{
             width: "350px",
             padding: "12px",
             borderRadius: "8px",
           }}
         >
-          <option>Machine Learning.mp4</option>
-          <option>Statistics Lecture.mp4</option>
-          <option>Deep Learning.mp4</option>
+          {videos.length === 0 ? (
+            <option>No uploaded videos</option>
+          ) : (
+            videos.map((video) => (
+              <option
+                key={video.filename}
+                value={video.filename}
+              >
+                {video.filename}
+              </option>
+            ))
+          )}
         </select>
 
         <br />
@@ -96,7 +129,9 @@ function Chat() {
           }}
           placeholder="Example: What is supervised learning?"
           value={question}
-          onChange={(e) => setQuestion(e.target.value)}
+          onChange={(e) =>
+            setQuestion(e.target.value)
+          }
         />
 
         <br />
@@ -125,20 +160,27 @@ function Chat() {
             background: "white",
             padding: "25px",
             borderRadius: "15px",
-            boxShadow: "0 5px 12px rgba(0,0,0,.1)",
+            boxShadow:
+              "0 5px 12px rgba(0,0,0,.1)",
           }}
         >
           <h2>Answer</h2>
 
           <hr />
 
-          <p>{answer || "No answer generated yet."}</p>
+          <p>
+            {answer ||
+              "No answer generated yet."}
+          </p>
 
           <br />
 
           <h3>Source</h3>
 
-          <p>Video: -</p>
+          <p>
+            Video:{" "}
+            {selectedVideo || "No video selected"}
+          </p>
 
           <p>Timestamp: -</p>
         </div>
