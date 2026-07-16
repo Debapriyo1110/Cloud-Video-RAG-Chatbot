@@ -75,7 +75,17 @@ def home():
 
 @app.get("/videos")
 def get_videos():
-    return get_all_videos()
+    try:
+        videos = get_all_videos()
+
+        if videos is None:
+            return []
+
+        return videos
+
+    except Exception as e:
+        print("Videos Error:", e)
+        return []
 
 # -----------------------------------------
 # Upload Endpoint
@@ -177,8 +187,7 @@ async def upload_video(
 
         return {
             "status": "success",
-            "message":
-                "Video processed successfully",
+            "message": "Video processed successfully",
             "filename": filename,
             "chunks": len(chunks)
         }
@@ -195,6 +204,7 @@ async def upload_video(
 
 class ChatRequest(BaseModel):
     question: str
+    filename: str | None = None
 
 
 @app.post("/chat")
@@ -218,10 +228,8 @@ async def chat(
 
         return {
             "status": "success",
-            "question":
-                request.question,
-            "answer":
-                answer
+            "question": request.question,
+            "answer": answer
         }
 
     except Exception as e:
