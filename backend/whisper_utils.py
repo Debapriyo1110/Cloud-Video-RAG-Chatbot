@@ -5,6 +5,12 @@ model = whisper.load_model("base")
 
 def transcribe(audio_path):
 
-    result = model.transcribe(audio_path)
+    result = model.transcribe(
+        audio_path,
+        word_timestamps=True
+    )
 
-    return result["text"]
+    return {
+        "text": result["text"],
+        "segments": result["segments"]
+    }

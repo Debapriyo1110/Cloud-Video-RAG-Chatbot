@@ -26,7 +26,7 @@ def load_metadata():
 
         try:
             return json.load(file)
-        except:
+        except Exception:
             return []
 
 
@@ -48,6 +48,8 @@ def save_metadata(data):
 def add_video_metadata(
         filename,
         transcript_file,
+        notes_file,
+        summary_file,
         chunk_count,
         embedding_count,
         s3_url
@@ -64,6 +66,10 @@ def add_video_metadata(
         "transcript": transcript_file,
 
         "chunks": chunk_count,
+        
+        "notes": notes_file,
+        
+        "summary": summary_file,
 
         "embeddings": embedding_count,
 

@@ -10,6 +10,7 @@ function Notes() {
   const [notes, setNotes] = useState("");
   const [loading, setLoading] = useState(false);
 
+  // Fetch uploaded videos
   useEffect(() => {
     fetch(`${API_URL}/videos`)
       .then((res) => res.json())
@@ -17,12 +18,17 @@ function Notes() {
         setVideos(data);
 
         if (data.length > 0) {
-          setSelectedVideo(data[0].filename);
+          setSelectedVideo(
+            data[0].filename
+          );
         }
       })
-      .catch(console.error);
+      .catch((err) =>
+        console.log(err)
+      );
   }, []);
 
+  // Fetch Notes
   const generateNotes = async () => {
     if (!selectedVideo) {
       alert("Please select a video.");
@@ -31,36 +37,36 @@ function Notes() {
 
     try {
       setLoading(true);
-      setNotes("Generating notes...");
+      setNotes("Loading notes...");
+
+      // Remove .mp4 extension
+      const videoName =
+        selectedVideo.substring(
+          0,
+          selectedVideo.lastIndexOf(".")
+        );
 
       const response = await fetch(
-        `${API_URL}/notes`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type":
-              "application/json",
-          },
-          body: JSON.stringify({
-            filename: selectedVideo,
-          }),
-        }
+        `${API_URL}/notes/${encodeURIComponent(
+          videoName
+        )}`
       );
 
       if (!response.ok) {
         throw new Error(
-          "Failed to generate notes."
+          "Failed to fetch notes."
         );
       }
 
-      const data = await response.json();
+      const data =
+        await response.json();
 
       setNotes(data.notes);
     } catch (error) {
       console.log(error);
 
       setNotes(
-        "Error generating notes."
+        "Error loading notes."
       );
     } finally {
       setLoading(false);
@@ -101,7 +107,7 @@ function Notes() {
             )
           }
           style={{
-            width: "350px",
+            width: "450px",
             padding: "12px",
             borderRadius: "8px",
           }}
@@ -139,7 +145,7 @@ function Notes() {
           }}
         >
           {loading
-            ? "Generating..."
+            ? "Loading..."
             : "Generate Notes"}
         </button>
 
@@ -152,6 +158,7 @@ function Notes() {
             width: "100%",
             padding: "20px",
             borderRadius: "12px",
+            resize: "none",
           }}
           placeholder="Generated notes will appear here..."
           value={notes}

@@ -10,6 +10,7 @@ function Summary() {
   const [summary, setSummary] = useState("");
   const [loading, setLoading] = useState(false);
 
+  // Fetch uploaded videos
   useEffect(() => {
     fetch(`${API_URL}/videos`)
       .then((res) => res.json())
@@ -17,12 +18,17 @@ function Summary() {
         setVideos(data);
 
         if (data.length > 0) {
-          setSelectedVideo(data[0].filename);
+          setSelectedVideo(
+            data[0].filename
+          );
         }
       })
-      .catch(console.error);
+      .catch((err) =>
+        console.log(err)
+      );
   }, []);
 
+  // Fetch Summary
   const generateSummary = async () => {
     if (!selectedVideo) {
       alert("Please select a video.");
@@ -31,35 +37,36 @@ function Summary() {
 
     try {
       setLoading(true);
-      setSummary("Generating summary...");
+      setSummary("Loading summary...");
+
+      // Remove file extension
+      const videoName =
+        selectedVideo.substring(
+          0,
+          selectedVideo.lastIndexOf(".")
+        );
 
       const response = await fetch(
-        `${API_URL}/summary`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type":
-              "application/json",
-          },
-          body: JSON.stringify({
-            filename: selectedVideo,
-          }),
-        }
+        `${API_URL}/summary/${encodeURIComponent(
+          videoName
+        )}`
       );
 
       if (!response.ok) {
         throw new Error(
-          "Failed to generate summary."
+          "Failed to fetch summary."
         );
       }
 
-      const data = await response.json();
+      const data =
+        await response.json();
 
       setSummary(data.summary);
     } catch (error) {
       console.log(error);
+
       setSummary(
-        "Error generating summary."
+        "Error loading summary."
       );
     } finally {
       setLoading(false);
@@ -100,7 +107,7 @@ function Summary() {
             )
           }
           style={{
-            width: "350px",
+            width: "450px",
             padding: "12px",
             borderRadius: "8px",
           }}
@@ -138,7 +145,7 @@ function Summary() {
           }}
         >
           {loading
-            ? "Generating..."
+            ? "Loading..."
             : "Generate Summary"}
         </button>
 
@@ -151,6 +158,7 @@ function Summary() {
             width: "100%",
             padding: "20px",
             borderRadius: "12px",
+            resize: "none",
           }}
           placeholder="Summary will appear here..."
           value={summary}
