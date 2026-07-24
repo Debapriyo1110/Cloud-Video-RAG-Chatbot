@@ -390,16 +390,11 @@ https://cloud-video-rag-chatbot.vercel.app/
 
 ---
 
-## 🎥 Demonstration Video
+# 🎬 Demonstration Video
 
+▶ **Download / Watch the Demo**
 
-demo/Cloud-Video-RAG-Demo.mp4
-
-
-
-
----
-
+[Cloud Video-RAG Demo](./demo/Cloud-Video-RAG-Demo.mp4)
 # 📈 Project Results
 
 - Successfully uploads videos to Amazon S3.
