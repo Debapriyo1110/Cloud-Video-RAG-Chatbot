@@ -23,131 +23,110 @@ An AI-Powered Cloud-Based Video Retrieval and Question Answering System
 
 ---
 
+# 🌐 Live Application
+
+### **https://cloud-video-rag-chatbot.vercel.app/**
+
+---
+
 # 📖 About the Project
 
-This project was developed as part of my academic project under the guidance of
+The **Cloud Video-RAG Chatbot** is an AI-powered cloud application designed to enable intelligent interaction with educational videos through **Retrieval-Augmented Generation (RAG)**.
 
-👨‍🏫 **Mentor: [Mentor Name]**
+The system allows users to upload videos securely to **Amazon S3**, automatically extracts speech using **OpenAI Whisper**, generates transcripts with timestamps, creates AI-powered notes and summaries, stores semantic embeddings in **Qdrant Cloud**, and answers user questions using **Google Gemini 2.5 Flash**.
 
-The Cloud Video-RAG Chatbot is an intelligent video understanding platform that combines cloud computing, speech recognition, vector databases, and Large Language Models (LLMs) to enable semantic video search and natural language question answering.
+This project integrates modern cloud computing technologies, vector databases, speech recognition, and Large Language Models (LLMs) to provide an efficient and interactive learning experience.
 
-The system automatically processes uploaded videos by generating transcripts, timestamps, notes, summaries, embeddings, and semantic search indices, allowing users to interact with video content through conversational AI.
+This project was developed under the guidance of
+
+### 👨‍🏫 Dr. Chandan Biswas
+
+**Research Engineer & Product Lead**  
+**IDEAS Technology Innovation Hub (IDEAS-TIH)**  
+**Indian Statistical Institute (ISI), Kolkata**
 
 ---
 
 # 🎯 Objectives
 
-- Upload videos securely to AWS S3.
-- Extract speech using OpenAI Whisper.
+- Upload videos securely to Amazon S3.
+- Convert speech into text using OpenAI Whisper.
 - Generate structured transcripts with timestamps.
-- Automatically create notes and summaries.
+- Produce concise AI-generated notes.
+- Generate comprehensive lecture summaries.
+- Create semantic embeddings using Sentence Transformers.
 - Store embeddings in Qdrant Cloud.
-- Enable semantic search using Retrieval-Augmented Generation (RAG).
-- Answer user questions using Google's Gemini LLM.
-- Provide timestamp-based responses for quick navigation.
+- Retrieve relevant transcript chunks using semantic similarity search.
+- Generate context-aware responses using Google Gemini 2.5 Flash.
+- Enable efficient learning through conversational AI.
 
 ---
 
 # 🚀 Features
 
-✅ Video Upload
-
-✅ AWS S3 Storage
-
-✅ Audio Extraction
-
-✅ Whisper Speech-to-Text
-
-✅ Timestamp Generation
-
-✅ Automatic Notes
-
-✅ Automatic Summary
-
-✅ Semantic Chunking
-
-✅ Sentence Transformer Embeddings
-
-✅ Qdrant Vector Database
-
-✅ Gemini-powered Chat
-
-✅ Video Library
-
-✅ Cloud Architecture
+- 🎥 Secure Video Upload
+- ☁️ Amazon S3 Cloud Storage
+- 🎤 Automatic Audio Extraction
+- 📝 OpenAI Whisper Speech-to-Text
+- ⏱ Timestamp Generation
+- 📄 AI-generated Lecture Notes
+- 📚 AI-generated Lecture Summary
+- ✂ Semantic Text Chunking
+- 🧠 Sentence Transformer Embeddings
+- 🔍 Qdrant Cloud Vector Database
+- 💬 Retrieval-Augmented Chatbot
+- 📂 Video Library Management
+- ⚡ FastAPI REST Backend
+- 🌐 React Frontend
+- ☁️ Cloud-based Architecture
 
 ---
 
 # 🏗 System Architecture
 
 ```text
-                User
-                  │
-                  ▼
-          React Frontend
-                  │
-                  ▼
-           FastAPI Backend
-                  │
- ┌─────────────────────────────────────┐
- │                                     │
- ▼                                     ▼
-AWS S3                          Audio Extraction
- │                                     │
- ▼                                     ▼
-Video Storage                  Whisper Transcription
- │                                     │
- └──────────────► Transcript ◄─────────┘
+                       User
                          │
                          ▼
-            Notes & Summary Generation
+                 React Frontend
                          │
                          ▼
-                 Text Chunking
+                  FastAPI Backend
+                         │
+      ┌──────────────────┼──────────────────┐
+      │                                     │
+      ▼                                     ▼
+ Amazon S3                         Audio Extraction
+      │                                     │
+      ▼                                     ▼
+ Video Storage                   OpenAI Whisper
+      │                                     │
+      └──────────────► Transcript ◄─────────┘
                          │
                          ▼
-             Sentence Embeddings
+             Notes & Summary Generation
+                         │
+                         ▼
+                 Timestamp Extraction
+                         │
+                         ▼
+                   Text Chunking
+                         │
+                         ▼
+             Sentence Transformers
                          │
                          ▼
                Qdrant Cloud Vector DB
                          │
                          ▼
-             Retrieval-Augmented Search
+           Retrieval-Augmented Generation
                          │
                          ▼
-                  Gemini 2.5 Flash
+               Google Gemini 2.5 Flash
                          │
                          ▼
                   Chat Response
 ```
-
----
-
-# ⚙️ Technologies Used
-
-## Backend
-
-- FastAPI
-- Python
-- Uvicorn
-
-## Frontend
-
-- React
-- Axios
-- Tailwind CSS
-
-## AI & Machine Learning
-
-- OpenAI Whisper
-- Sentence Transformers
-- Google Gemini 2.5 Flash
-
-## Cloud Services
-
-- Amazon S3
-- Qdrant Cloud
-- DynamoDB
 
 ---
 
@@ -157,12 +136,11 @@ Video Storage                  Whisper Transcription
 flowchart LR
 
 A[Upload Video]
-
--->B[AWS S3]
+-->B[Amazon S3]
 
 B-->C[Extract Audio]
 
-C-->D[Whisper]
+C-->D[OpenAI Whisper]
 
 D-->E[Transcript]
 
@@ -172,18 +150,153 @@ E-->G[Generate Summary]
 
 E-->H[Generate Timestamps]
 
-E-->I[Chunk Text]
+E-->I[Chunk Transcript]
 
 I-->J[Sentence Embeddings]
 
 J-->K[Qdrant Cloud]
 
-K-->L[Semantic Search]
+K-->L[Semantic Retrieval]
 
-L-->M[Gemini LLM]
+L-->M[Gemini 2.5 Flash]
 
-M-->N[Chat Response]
+M-->N[Context-Aware Response]
 ```
+
+---
+
+# ⚙️ Technologies Used
+
+## Backend
+
+- Python
+- FastAPI
+- Uvicorn
+
+## Frontend
+
+- React
+- Axios
+- Tailwind CSS
+
+## Artificial Intelligence
+
+- OpenAI Whisper
+- Google Gemini 2.5 Flash
+- Sentence Transformers
+
+## Cloud Services
+
+- Amazon S3
+- Qdrant Cloud
+- DynamoDB
+
+## Database
+
+- Qdrant Vector Database
+- DynamoDB
+
+## Development Tools
+
+- Visual Studio Code
+- Git
+- GitHub
+- Vercel
+
+---
+
+# ⚙️ Installation
+
+## Prerequisites
+
+Before running the project, ensure you have installed:
+
+- Python 3.11+
+- Node.js 18+
+- Git
+- npm
+- AWS Account
+- Google Gemini API Key
+- Qdrant Cloud Account
+
+---
+
+## Clone the Repository
+
+```bash
+git clone https://github.com/Debapriyo1110/Cloud-Video-RAG-Chatbot.git
+
+cd Cloud-Video-RAG-Chatbot
+```
+
+---
+
+## Backend Setup
+
+```bash
+cd backend
+
+pip install -r requirements.txt
+
+uvicorn app:app --reload
+```
+
+Backend will run on:
+
+```
+http://localhost:8000
+```
+
+---
+
+## Frontend Setup
+
+```bash
+cd frontend
+
+npm install
+
+npm run dev
+```
+
+Frontend will run on:
+
+```
+http://localhost:5173
+```
+
+---
+
+## Environment Variables
+
+Create a `.env` file inside the backend directory.
+
+```text
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+
+AWS_ACCESS_KEY_ID=YOUR_AWS_ACCESS_KEY
+
+AWS_SECRET_ACCESS_KEY=YOUR_SECRET_KEY
+
+AWS_BUCKET_NAME=YOUR_BUCKET_NAME
+
+QDRANT_API_KEY=YOUR_QDRANT_API_KEY
+
+QDRANT_URL=YOUR_QDRANT_URL
+```
+
+---
+
+# 📡 REST API Endpoints
+
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| POST | `/upload` | Upload a video |
+| GET | `/videos` | Retrieve uploaded videos |
+| POST | `/chat` | Ask questions about uploaded videos |
+| GET | `/notes/{video}` | Retrieve lecture notes |
+| GET | `/summary/{video}` | Retrieve lecture summary |
+| GET | `/timestamps/{video}` | Retrieve timestamps |
 
 ---
 
@@ -191,51 +304,51 @@ M-->N[Chat Response]
 
 ## 🎥 Video Upload
 
-Uploads videos to AWS S3 and stores metadata.
+Uploads videos securely to Amazon S3 while storing metadata for future retrieval.
 
 ---
 
 ## 🎤 Speech Recognition
 
-Uses Whisper to generate accurate transcripts.
+Extracts audio from uploaded videos and converts speech into text using OpenAI Whisper.
 
 ---
 
 ## 📝 Notes Generation
 
-Creates concise lecture or meeting notes.
+Automatically generates concise lecture or meeting notes using Google's Gemini model.
 
 ---
 
 ## 📄 Summary Generation
 
-Generates AI-powered summaries automatically.
+Creates structured summaries highlighting the most important concepts discussed in the video.
 
 ---
 
 ## ⏱ Timestamp Extraction
 
-Maps transcript segments to timestamps.
+Associates transcript segments with timestamps, allowing quick navigation within the video.
 
 ---
 
 ## 🔍 Semantic Search
 
-Uses Sentence Transformers and Qdrant Cloud for similarity search.
+Uses Sentence Transformers to generate embeddings and stores them in Qdrant Cloud for semantic similarity search.
 
 ---
 
 ## 💬 Conversational AI
 
-Uses Retrieval-Augmented Generation with Gemini 2.5 Flash to answer questions.
+Implements Retrieval-Augmented Generation (RAG) using Google Gemini 2.5 Flash to provide context-aware responses to user queries.
 
 ---
 
-# 📸 Screenshots
+# 📸 Application Screenshots
 
-## Home Page
+## Dashboard
 
-![Home](screenshots/home.png)
+![Dashboard](screenshots/dashboard.png)
 
 ---
 
@@ -257,51 +370,55 @@ Uses Retrieval-Augmented Generation with Gemini 2.5 Flash to answer questions.
 
 ---
 
-## Notes
-
-![Notes](screenshots/notes.png)
-
----
-
-## Summary
+## Lecture Summary
 
 ![Summary](screenshots/summary.png)
 
 ---
 
-## Timestamp Viewer
+## Lecture Notes
 
-![Timestamp](screenshots/timestamps.png)
+![Notes](screenshots/notes.png)
 
 ---
 
-# 🎬 Demo Video
+# 🎬 Live Demo
 
-Watch the complete project demonstration below.
+## 🌐 Live Application
 
-[![Watch Demo](https://img.shields.io/badge/▶-Watch%20Demo-red?style=for-the-badge)](demo/Cloud-Video-RAG-Demo.mp4)
+https://cloud-video-rag-chatbot.vercel.app/
 
-Or watch on YouTube:
+---
 
+## 🎥 Demonstration Video
+
+If the demo video is included in this repository:
+
+```
+demo/Cloud-Video-RAG-Demo.mp4
+```
+
+Alternatively, you can watch the demonstration on YouTube:
+
+```
 https://youtu.be/YOUR_VIDEO_LINK
+```
 
 ---
 
-# 📈 Results
+# 📈 Project Results
 
-✔ Automatic transcript generation
-
-✔ AI-generated notes
-
-✔ AI-generated summaries
-
-✔ Timestamp-based retrieval
-
-✔ Cloud video storage
-
-✔ Semantic search using vector embeddings
-
-✔ Context-aware chatbot responses
+- Successfully uploads videos to Amazon S3.
+- Automatically extracts audio from uploaded videos.
+- Generates accurate transcripts using OpenAI Whisper.
+- Produces AI-generated lecture notes.
+- Generates comprehensive lecture summaries.
+- Extracts timestamp-based transcript segments.
+- Creates semantic embeddings using Sentence Transformers.
+- Stores embeddings in Qdrant Cloud.
+- Retrieves relevant transcript chunks using vector similarity search.
+- Provides context-aware responses through Google Gemini 2.5 Flash.
+- Delivers an intuitive React-based user interface for seamless interaction.
 
 ---
 
@@ -311,40 +428,50 @@ https://youtu.be/YOUR_VIDEO_LINK
 Cloud-Video-RAG-Chatbot
 │
 ├── backend/
+│   ├── app.py
+│   ├── requirements.txt
+│   ├── routes/
+│   ├── utils/
+│   ├── metadata/
+│   └── ...
 │
 ├── frontend/
-│
-├── uploads/
-│
-├── transcripts/
-│
-├── notes/
-│
-├── summary/
-│
-├── timestamps/
-│
-├── metadata/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── ...
 │
 ├── screenshots/
+│   ├── dashboard.png
+│   ├── upload.png
+│   ├── library.png
+│   ├── chat.png
+│   ├── summary.png
+│   └── notes.png
 │
 ├── demo/
+│   └── Cloud-Video-RAG-Demo.mp4
 │
-└── README.md
+├── README.md
+├── .gitignore
+└── LICENSE
 ```
 
 ---
 
 # 🔮 Future Enhancements
 
-- Multi-language transcription
-- Speaker diarization
-- PDF export
-- OCR for videos
-- Authentication
-- Docker deployment
-- Kubernetes deployment
-- Multi-user support
+- 🌍 Multi-language transcription
+- 🎙 Speaker diarization
+- 📄 PDF report generation
+- 🖼 OCR support for video frames
+- 🔐 User authentication and authorization
+- 🐳 Docker containerization
+- ☸ Kubernetes deployment
+- 👥 Multi-user collaboration
+- 📱 Mobile-responsive interface
+- 📊 Analytics dashboard
+- 🎥 Live video streaming support
 
 ---
 
@@ -352,27 +479,36 @@ Cloud-Video-RAG-Chatbot
 
 ## Debapriyo Bhar
 
-🎓 B.Sc. Major in Statistics
+**B.Sc. Major in Statistics**
 
-🏫 Ramakrishna Mission Residential College (Autonomous)
+Ramakrishna Mission Residential College (Autonomous)
 
-📧 Email:
+📧 Email
+
 debapriyobhar@gmail.com
 
-💼 LinkedIn:
+💼 LinkedIn
+
 https://www.linkedin.com/in/debapriyo-bhar-5074a6303
+
+🌐 Live Project
+
+https://cloud-video-rag-chatbot.vercel.app/
 
 ---
 
 # 🙏 Acknowledgement
 
-I sincerely express my gratitude to
+I sincerely express my heartfelt gratitude to
 
-**Mentor:** **[Mentor Name]**
+**Dr. Chandan Biswas**  
+Research Engineer & Product Lead  
+IDEAS Technology Innovation Hub (IDEAS-TIH)  
+Indian Statistical Institute (ISI), Kolkata
 
-for continuous guidance, valuable suggestions, and encouragement throughout the development of this project.
+for his continuous guidance, valuable suggestions, encouragement, and support throughout the development of this project.
 
-I also acknowledge the support of my college and the open-source community for providing the tools and libraries used in this work.
+I also extend my sincere thanks to the IDEAS Technology Innovation Hub, Indian Statistical Institute, my college, and the open-source community for providing the technologies and resources that made this project possible.
 
 ---
 
