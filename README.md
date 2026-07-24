@@ -392,17 +392,11 @@ https://cloud-video-rag-chatbot.vercel.app/
 
 ## 🎥 Demonstration Video
 
-If the demo video is included in this repository:
 
-```
 demo/Cloud-Video-RAG-Demo.mp4
-```
 
-Alternatively, you can watch the demonstration on YouTube:
 
-```
-https://youtu.be/YOUR_VIDEO_LINK
-```
+
 
 ---
 
