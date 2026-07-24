@@ -23,11 +23,6 @@ An AI-Powered Cloud-Based Video Retrieval and Question Answering System
 
 ---
 
-# 🌐 Live Application
-
-### **https://cloud-video-rag-chatbot.vercel.app/**
-
----
 
 # 📖 About the Project
 
@@ -464,6 +459,20 @@ Cloud-Video-RAG-Chatbot
 
 ---
 
+# ⚠️ Project Availability
+
+This project is deployed using **free-tier cloud services** (such as Vercel and other free cloud resources).
+
+As a result:
+
+- The live application may occasionally be unavailable or respond slowly.
+- Some cloud services may enter a sleep state after periods of inactivity.
+- API quotas and storage limits associated with free-tier accounts may temporarily affect functionality.
+- If the live demo is unavailable, please refer to the screenshots and demonstration video included in this repository.
+
+Thank you for your understanding.
+
+---
 # 👨‍💻 Author
 
 ## Debapriyo Bhar
