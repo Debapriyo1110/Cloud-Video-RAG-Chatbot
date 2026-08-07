@@ -439,6 +439,7 @@ Cloud-Video-RAG-Chatbot
 ├── README.md
 ├── .gitignore
 └── LICENSE
+|__Project_Report.pdf
 ```
 
 ---
